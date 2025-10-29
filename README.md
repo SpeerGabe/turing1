@@ -1,1 +1,1 @@
-Just a basic a turing machine using 5 tuples in python
+A turing machine implemented using Python that processes 5 part tuples.
