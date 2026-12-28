@@ -38,9 +38,9 @@ def print_tape(tape, head, state):
  
 def run_turing_machine(transitions, tape_str, initial_state, halt_state, max_iterations):
     # Initialize the tape as a defaultdict so unvisited cells return a blank space
-    tape = defaultdict(lambda: " ")
+    tape = defaultdict(lambda: "_")
     if not tape_str:
-        tape[0] = " "
+        tape[0] = "_"
     else:
         for i, char in enumerate(tape_str):
             tape[i] = char
