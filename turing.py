@@ -9,12 +9,14 @@ def parse_tuples():
         if line == ".":
             break
  
-        # A valid 5-tuple needs at least 5 characters
-        if len(line) < 5:
+        # Split the line into its five space-separated fields
+        parts = line.split()
+        if len(parts) != 5:
             print("Invalid input. Enter in format: State ReadSymbol WriteSymbol Move NextState")
             continue
  
-        state, read_symbol, write_symbol, move, next_state = line[0], line[1], line[2], line[3], line[4:]
+        state, read_symbol, write_symbol, move, next_state = parts
+        move = move.upper()
  
         # Only L (left) and R (right) are valid head movements
         if move not in ("L", "R"):
