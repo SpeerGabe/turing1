@@ -29,9 +29,9 @@ def parse_tuples():
  
 def print_tape(tape, head, state):
     # Print the current tape contents with the current state shown at the head position
-    min_index = min(tape.keys(), default=0)
-    max_index = max(tape.keys(), default=0)
-    tape_str = "".join(tape[i] for i in range(min_index, max_index + 1))
+    min_index = min(min(tape.keys(), default=0), head)
+    max_index = max(max(tape.keys(), default=0), head)
+    tape_str = "".join(tape.get(i, "_") for i in range(min_index, max_index + 1))
     head_pos = head - min_index
     print(tape_str[:head_pos] + f"{{{state}}}" + tape_str[head_pos:])
  
